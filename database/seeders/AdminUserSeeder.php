@@ -13,24 +13,11 @@ class AdminUserSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create Admin User
-        User::updateOrCreate(
-            ['email' => 'admin@dr-resources.com'],
-            [
-                'name' => 'Administrator',
-                'password' => Hash::make('password'),
-                'role' => 'admin',
-            ]
-        );
-
-        // Create Regular User
-        User::updateOrCreate(
-            ['email' => 'user@dr-resources.com'],
-            [
-                'name' => 'General User',
-                'password' => Hash::make('password'),
-                'role' => 'user',
-            ]
-        );
+        User::create([
+            'name'     => 'Dika',
+            'email'    => 'dika@dr-resources.com',
+            'password' => Hash::make('admin123'),
+            'role'     => 'admin',
+        ]);
     }
 }
